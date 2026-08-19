@@ -1,0 +1,182 @@
+[
+  {
+    "language": "javascript",
+    "title": "Off-by-one in loop",
+    "buggyCode": "function sumArray(arr) {\n  let total = 0;\n  for (let i = 0; i <= arr.length; i++) {\n    total += arr[i];\n  }\n  return total;\n}\nconsole.log(sumArray([1, 2, 3, 4])); // Expected: 10",
+    "fixedCode": "function sumArray(arr) {\n  let total = 0;\n  for (let i = 0; i < arr.length; i++) {\n    total += arr[i];\n  }\n  return total;\n}\nconsole.log(sumArray([1, 2, 3, 4]));",
+    "bugLine": 3,
+    "explanation": "The loop uses `<=` instead of `<`. When `i === arr.length`, `arr[i]` is `undefined`, making `total` become `NaN`. Fix: change `<=` to `<`.",
+    "expectedOutput": "10"
+  },
+  {
+    "language": "javascript",
+    "title": "Assignment instead of comparison",
+    "buggyCode": "function isAdult(age) {\n  if (age = 18) {\n    return \"Adult\";\n  }\n  return \"Minor\";\n}\nconsole.log(isAdult(5)); // Expected: Minor",
+    "fixedCode": "function isAdult(age) {\n  if (age >= 18) {\n    return \"Adult\";\n  }\n  return \"Minor\";\n}\nconsole.log(isAdult(5));",
+    "bugLine": 2,
+    "explanation": "`age = 18` is assignment (always truthy), not comparison. Use `>=` to check 'at least 18'.",
+    "expectedOutput": "Minor"
+  },
+  {
+    "language": "javascript",
+    "title": "Wrong return type — string vs number",
+    "buggyCode": "function double(n) {\n  return n + n;\n}\nconsole.log(double(\"3\")); // Expected: 6",
+    "fixedCode": "function double(n) {\n  return Number(n) + Number(n);\n}\nconsole.log(double(\"3\"));",
+    "bugLine": 2,
+    "explanation": "When `n` is the string `\"3\"`, `\"3\" + \"3\"` = `\"33\"` (string concatenation), not `6`. Convert to a number first using `Number(n)`.",
+    "expectedOutput": "6"
+  },
+  {
+    "language": "javascript",
+    "title": "Missing return statement",
+    "buggyCode": "function square(n) {\n  let result = n * n;\n}\nconsole.log(square(4)); // Expected: 16",
+    "fixedCode": "function square(n) {\n  let result = n * n;\n  return result;\n}\nconsole.log(square(4));",
+    "bugLine": 3,
+    "explanation": "The function computes `n * n` but never returns it. Without a `return` statement, the function returns `undefined`. Add `return result;`.",
+    "expectedOutput": "16"
+  },
+  {
+    "language": "javascript",
+    "title": "Wrong array index",
+    "buggyCode": "let fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[3]); // Expected: cherry",
+    "fixedCode": "let fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[2]);",
+    "bugLine": 2,
+    "explanation": "Arrays are zero-indexed. `fruits[0]='apple'`, `fruits[1]='banana'`, `fruits[2]='cherry'`. Index `3` doesn't exist and returns `undefined`.",
+    "expectedOutput": "cherry"
+  },
+  {
+    "language": "python",
+    "title": "Wrong divisor in average",
+    "buggyCode": "def average(nums):\n    return sum(nums) / 2\n\nprint(average([10, 20, 30])) # Expected: 20.0",
+    "fixedCode": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([10, 20, 30]))",
+    "bugLine": 2,
+    "explanation": "Dividing by the literal `2` is wrong for a list of 3 numbers. The denominator should be the number of items: `len(nums)`.",
+    "expectedOutput": "20.0"
+  },
+  {
+    "language": "python",
+    "title": "Indentation error in if block",
+    "buggyCode": "x = 10\nif x > 5:\nprint(\"Greater\") # Expected: Greater\nelse:\n    print(\"Not greater\")",
+    "fixedCode": "x = 10\nif x > 5:\n    print(\"Greater\")\nelse:\n    print(\"Not greater\")",
+    "bugLine": 3,
+    "explanation": "Python uses indentation to define code blocks. The `print` inside the `if` block must be indented by 4 spaces.",
+    "expectedOutput": "Greater"
+  },
+  {
+    "language": "python",
+    "title": "Using = instead of ==",
+    "buggyCode": "x = 5\nif x = 5:\n    print(\"Five\")\nelse:\n    print(\"Not five\")",
+    "fixedCode": "x = 5\nif x == 5:\n    print(\"Five\")\nelse:\n    print(\"Not five\")",
+    "bugLine": 2,
+    "explanation": "`=` is assignment, `==` is comparison. Inside an `if` condition you need `==` to check equality. Using `=` causes a SyntaxError.",
+    "expectedOutput": "Five"
+  },
+  {
+    "language": "python",
+    "title": "Off-by-one in range",
+    "buggyCode": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total) # Expected: 15",
+    "fixedCode": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)",
+    "bugLine": 2,
+    "explanation": "`range(1, 4)` generates 1, 2, 3 (not 4). To sum 1 through 5, use `range(1, 6)`. The upper bound is exclusive.",
+    "expectedOutput": "15"
+  },
+  {
+    "language": "python",
+    "title": "Printing variable name as string",
+    "buggyCode": "name = \"Alice\"\nprint(\"name\") # Expected: Alice",
+    "fixedCode": "name = \"Alice\"\nprint(name)",
+    "bugLine": 2,
+    "explanation": "`print(\"name\")` prints the literal string `name`. To print the variable's value, remove the quotes: `print(name)`.",
+    "expectedOutput": "Alice"
+  },
+  {
+    "language": "cpp",
+    "title": "Missing return in non-void function",
+    "buggyCode": "#include <iostream>\nusing namespace std;\n\nint myMax(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    // Missing else!\n}\n\nint main() {\n    cout << myMax(3, 7) << endl;\n    return 0;\n}",
+    "fixedCode": "#include <iostream>\nusing namespace std;\n\nint myMax(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    cout << myMax(3, 7) << endl;\n    return 0;\n}",
+    "bugLine": 8,
+    "explanation": "If `a <= b`, the function falls off the end without returning — undefined behaviour. Always ensure every path in a non-void function returns a value. Add `return b;`.",
+    "expectedOutput": "7"
+  },
+  {
+    "language": "cpp",
+    "title": "Array out of bounds",
+    "buggyCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int arr[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= 5; i++) {\n        cout << arr[i] << \" \";\n    }\n    return 0;\n}",
+    "fixedCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int arr[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i < 5; i++) {\n        cout << arr[i] << \" \";\n    }\n    return 0;\n}",
+    "bugLine": 6,
+    "explanation": "Valid indices for `arr[5]` are 0–4. Using `i <= 5` lets `i` reach 5, accessing `arr[5]` which is out of bounds. Fix: `i < 5`.",
+    "expectedOutput": "1 2 3 4 5 "
+  },
+  {
+    "language": "cpp",
+    "title": "Using = instead of == in condition",
+    "buggyCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10;\n    if (x = 5) {\n        cout << \"Five\" << endl;\n    } else {\n        cout << \"Not five\" << endl;\n    }\n    return 0;\n}",
+    "fixedCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10;\n    if (x == 5) {\n        cout << \"Five\" << endl;\n    } else {\n        cout << \"Not five\" << endl;\n    }\n    return 0;\n}",
+    "bugLine": 6,
+    "explanation": "`x = 5` assigns 5 to `x` (non-zero, so truthy). The condition is always true. Use `x == 5` to compare values.",
+    "expectedOutput": "Not five"
+  },
+  {
+    "language": "cpp",
+    "title": "Wrong loop starting index",
+    "buggyCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 5; i++) {\n        sum += i;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+    "fixedCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    for (int i = 0; i <= 5; i++) {\n        sum += i;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+    "bugLine": 6,
+    "explanation": "If the goal is to sum 0 through 5, the loop should start at `i = 0`. Starting at 1 skips the first term. 0+1+2+3+4+5 = 15.",
+    "expectedOutput": "15"
+  },
+  {
+    "language": "cpp",
+    "title": "Printing uninitialized variable",
+    "buggyCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int result;\n    cout << result << endl;\n    return 0;\n}",
+    "fixedCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int result = 0;\n    cout << result << endl;\n    return 0;\n}",
+    "bugLine": 5,
+    "explanation": "Declaring `int result;` without initializing it leaves it with a garbage value. Always initialize variables before use. Fix: `int result = 0;`.",
+    "expectedOutput": "0"
+  },
+  {
+    "language": "java",
+    "title": "String comparison with ==",
+    "buggyCode": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"hello\");\n        String b = new String(\"hello\");\n        if (a == b) {\n            System.out.println(\"Equal\");\n        } else {\n            System.out.println(\"Not equal\");\n        }\n    }\n}",
+    "fixedCode": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"hello\");\n        String b = new String(\"hello\");\n        if (a.equals(b)) {\n            System.out.println(\"Equal\");\n        } else {\n            System.out.println(\"Not equal\");\n        }\n    }\n}",
+    "bugLine": 5,
+    "explanation": "`==` compares object references (memory addresses), not content. Two `new String(...)` calls create distinct objects, so `==` is false. Use `.equals()` to compare string content.",
+    "expectedOutput": "Equal"
+  },
+  {
+    "language": "java",
+    "title": "Off-by-one in loop",
+    "buggyCode": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i < 5; i++) {\n            sum += i;\n        }\n        System.out.println(sum); // Expected: 15\n    }\n}",
+    "fixedCode": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
+    "bugLine": 4,
+    "explanation": "`i < 5` stops at 4 (sums 1+2+3+4 = 10). To include 5, change to `i <= 5` (sums 1+2+3+4+5 = 15).",
+    "expectedOutput": "15"
+  },
+  {
+    "language": "java",
+    "title": "Missing System.out.println",
+    "buggyCode": "public class Main {\n    public static void main(String[] args) {\n        int x = 2 + 3;\n        x; // Expected output: 5\n    }\n}",
+    "fixedCode": "public class Main {\n    public static void main(String[] args) {\n        int x = 2 + 3;\n        System.out.println(x);\n    }\n}",
+    "bugLine": 4,
+    "explanation": "Just writing `x;` alone is a statement that does nothing in Java — it's actually a compile error. Use `System.out.println(x);` to print the value.",
+    "expectedOutput": "5"
+  },
+  {
+    "language": "java",
+    "title": "Wrong array index",
+    "buggyCode": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {10, 20, 30};\n        System.out.println(nums[3]); // Expected: 30\n    }\n}",
+    "fixedCode": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {10, 20, 30};\n        System.out.println(nums[2]);\n    }\n}",
+    "bugLine": 4,
+    "explanation": "Arrays are zero-indexed. `nums[0]=10`, `nums[1]=20`, `nums[2]=30`. Index `3` doesn't exist and throws `ArrayIndexOutOfBoundsException`.",
+    "expectedOutput": "30"
+  },
+  {
+    "language": "java",
+    "title": "Integer overflow",
+    "buggyCode": "public class Main {\n    public static void main(String[] args) {\n        int big = 2147483647;\n        System.out.println(big + 1); // Expected: 2147483648\n    }\n}",
+    "fixedCode": "public class Main {\n    public static void main(String[] args) {\n        long big = 2147483647L;\n        System.out.println(big + 1);\n    }\n}",
+    "bugLine": 3,
+    "explanation": "`int` holds values up to 2,147,483,647. Adding 1 wraps around to -2,147,483,648 (overflow). Use `long` for larger numbers.",
+    "expectedOutput": "2147483648"
+  }
+]

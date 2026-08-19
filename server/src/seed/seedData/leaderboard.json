@@ -1,0 +1,10 @@
+[
+  { "name": "Priya S.",  "wpm": 98, "accuracy": 97, "date": "2025-08-10" },
+  { "name": "Aryan K.",  "wpm": 87, "accuracy": 94, "date": "2025-08-11" },
+  { "name": "Meera T.",  "wpm": 82, "accuracy": 99, "date": "2025-08-09" },
+  { "name": "Rohan V.",  "wpm": 76, "accuracy": 91, "date": "2025-08-12" },
+  { "name": "Sneha R.",  "wpm": 71, "accuracy": 96, "date": "2025-08-08" },
+  { "name": "Dev M.",    "wpm": 65, "accuracy": 88, "date": "2025-08-13" },
+  { "name": "Aisha B.",  "wpm": 60, "accuracy": 95, "date": "2025-08-07" },
+  { "name": "Raj P.",    "wpm": 55, "accuracy": 90, "date": "2025-08-14" }
+]

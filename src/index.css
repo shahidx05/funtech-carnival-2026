@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Montserrat:wght@400;500;700&display=swap');
+
+/* ─── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #0f1035;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f1035; }
+::-webkit-scrollbar-thumb { background: #d555d5; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ffd600; }
+
+/* ─── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Typography ───────────────────────────────────────────── */
+.font-display { font-family: 'Black Ops One', system-ui, sans-serif; }
+.font-body    { font-family: 'Montserrat', sans-serif; }
+
+.neon-text {
+  font-family: 'Black Ops One', system-ui, sans-serif;
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff00ff, 0 0 16px #ff00ff;
+  letter-spacing: 2px;
+}
+.neon-yellow {
+  font-family: 'Black Ops One', system-ui, sans-serif;
+  color: #ffd600;
+  text-shadow: 0 0 8px #ffd600, 0 0 20px #ffd60055;
+}
+.section-title {
+  font-family: 'Black Ops One', system-ui, sans-serif;
+  color: #ffd600;
+  text-shadow: 0 0 8px #ffd600, 0 0 20px #ffd60055;
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+.text-muted { color: rgba(255, 255, 255, 0.65); }
+
+/* ─── Layout helpers ───────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.container-sm {
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.section-pad {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.flex   { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start  { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.flex-wrap  { flex-wrap: wrap; }
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.w-full  { width: 100%; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.cursor-pointer { cursor: pointer; }
+
+.gap-2  { gap: 0.5rem; }
+.gap-3  { gap: 0.75rem; }
+.gap-4  { gap: 1rem; }
+.gap-5  { gap: 1.25rem; }
+.gap-6  { gap: 1.5rem; }
+.gap-8  { gap: 2rem; }
+
+/* ─── Grid ─────────────────────────────────────────────────── */
+.grid { display: grid; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.grid-2-1 { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ─── Cards ────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+.glass-nav {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Buttons ──────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-block;
+  background-color: #ffd600;
+  color: #0f1035;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  font-size: 1rem;
+  text-decoration: none;
+  line-height: 1;
+}
+.btn-primary:hover {
+  background-color: #d555d5;
+  color: #ffffff;
+  box-shadow: 0 0 15px #d555d5;
+}
+.btn-secondary {
+  display: inline-block;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  border: 2px solid #85edfb;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+  font-size: 1rem;
+  text-decoration: none;
+  line-height: 1;
+}
+.btn-secondary:hover {
+  background-color: #85edfb;
+  color: #0f1035;
+  box-shadow: 0 0 8px #85edfb, 0 0 20px #85edfb55;
+}
+
+/* ─── Divider ──────────────────────────────────────────────── */
+.divider {
+  width: 4rem;
+  height: 4px;
+  border-radius: 9999px;
+  margin: 0 auto 1.5rem;
+}
+
+/* ─── Code block ───────────────────────────────────────────── */
+.code-block {
+  background: #0a0d2e;
+  border: 1px solid rgba(133, 237, 251, 0.2);
+  border-radius: 8px;
+  padding: 1.25rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  color: #e2e8f0;
+}
+
+/* ─── Misc ─────────────────────────────────────────────────── */
+.hidden    { display: none; }
+.sr-only   { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.no-underline { text-decoration: none; }
+.truncate  { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aspect-square { aspect-ratio: 1 / 1; }
+.rounded-full { border-radius: 9999px; }
+.rounded-xl   { border-radius: 0.75rem; }
+.rounded-2xl  { border-radius: 1rem; }
+.min-h-screen { min-height: 100vh; }
+.font-mono { font-family: 'Courier New', monospace; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium   { font-weight: 500; }
+.resize-none { resize: none; }
+.outline-none { outline: none; }
+.border-none  { border: none; }
+
+/* stat card value */
+.stat-val {
+  font-family: 'Black Ops One', system-ui, sans-serif;
+  color: #ffd600;
+  text-shadow: 0 0 8px #ffd600, 0 0 20px #ffd60055;
+  font-size: 2rem;
+}
+.stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+}

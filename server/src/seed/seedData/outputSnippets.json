@@ -1,0 +1,289 @@
+[
+  {
+    "language": "javascript",
+    "code": "console.log(2 + 3);",
+    "options": ["23", "5", "2+3", "Error"],
+    "correctIndex": 1,
+    "explanation": "`2 + 3` adds two numbers, so the result is `5`. JavaScript's `+` operator adds numbers when both operands are numbers."
+  },
+  {
+    "language": "javascript",
+    "code": "console.log(\"Hello\" + \" \" + \"World\");",
+    "options": ["Hello World", "HelloWorld", "Error", "undefined"],
+    "correctIndex": 0,
+    "explanation": "The `+` operator with strings performs concatenation. `\"Hello\" + \" \" + \"World\"` joins all three strings into `\"Hello World\"`."
+  },
+  {
+    "language": "javascript",
+    "code": "let x = 10;\nconsole.log(x > 5);",
+    "options": ["10", "5", "true", "false"],
+    "correctIndex": 2,
+    "explanation": "`x > 5` is a comparison that returns a boolean. Since `10 > 5` is true, the output is `true`."
+  },
+  {
+    "language": "javascript",
+    "code": "let a = 5;\na += 3;\nconsole.log(a);",
+    "options": ["5", "3", "8", "53"],
+    "correctIndex": 2,
+    "explanation": "`a += 3` is shorthand for `a = a + 3`. So `5 + 3 = 8`. The final value of `a` is `8`."
+  },
+  {
+    "language": "javascript",
+    "code": "let arr = [10, 20, 30];\nconsole.log(arr[1]);",
+    "options": ["10", "20", "30", "undefined"],
+    "correctIndex": 1,
+    "explanation": "Arrays are zero-indexed. `arr[0]` is `10`, `arr[1]` is `20`, `arr[2]` is `30`. So `arr[1]` gives `20`."
+  },
+  {
+    "language": "javascript",
+    "code": "let i = 0;\nwhile (i < 3) {\n  i++;\n}\nconsole.log(i);",
+    "options": ["0", "2", "3", "4"],
+    "correctIndex": 2,
+    "explanation": "The loop runs while `i < 3`. It increments `i` from 0 to 1, 1 to 2, 2 to 3. When `i` becomes 3, the condition `i < 3` is false, so the loop ends. Final `i` = 3."
+  },
+  {
+    "language": "javascript",
+    "code": "console.log(typeof 42);",
+    "options": ["int", "integer", "number", "42"],
+    "correctIndex": 2,
+    "explanation": "In JavaScript, all numeric values (integers and floats) are of type `\"number\"`. `typeof 42` returns the string `\"number\"`."
+  },
+  {
+    "language": "javascript",
+    "code": "let s = \"FunTech\";\nconsole.log(s.length);",
+    "options": ["6", "7", "8", "undefined"],
+    "correctIndex": 1,
+    "explanation": "`\"FunTech\"` has 7 characters: F-u-n-T-e-c-h. The `.length` property returns `7`."
+  },
+  {
+    "language": "javascript",
+    "code": "console.log(10 % 3);",
+    "options": ["3", "1", "0", "3.33"],
+    "correctIndex": 1,
+    "explanation": "`%` is the modulo (remainder) operator. `10 ÷ 3 = 3` with a remainder of `1`. So `10 % 3` = `1`."
+  },
+  {
+    "language": "javascript",
+    "code": "let x = 5;\nlet y = x++;\nconsole.log(y);",
+    "options": ["5", "6", "undefined", "NaN"],
+    "correctIndex": 0,
+    "explanation": "`x++` is post-increment: it returns the **current** value (5) first, then increments `x` to 6. So `y` gets `5`."
+  },
+  {
+    "language": "python",
+    "code": "print(2 + 3)",
+    "options": ["2+3", "5", "23", "Error"],
+    "correctIndex": 1,
+    "explanation": "`2 + 3` adds two integers. The result is `5`, which `print()` outputs."
+  },
+  {
+    "language": "python",
+    "code": "print(10 / 2)",
+    "options": ["5", "5.0", "5.5", "Error"],
+    "correctIndex": 1,
+    "explanation": "In Python 3, `/` always returns a float even when dividing integers evenly. `10 / 2` = `5.0`, not `5`. Use `//` for integer division."
+  },
+  {
+    "language": "python",
+    "code": "x = \"Hello\"\nprint(len(x))",
+    "options": ["4", "5", "6", "Error"],
+    "correctIndex": 1,
+    "explanation": "`len()` returns the number of characters in a string. `\"Hello\"` has 5 characters: H-e-l-l-o."
+  },
+  {
+    "language": "python",
+    "code": "for i in range(3):\n    print(i)",
+    "options": ["0 1 2 3", "1 2 3", "0 1 2", "0 1 2 3 (all on one line)"],
+    "correctIndex": 2,
+    "explanation": "`range(3)` generates numbers `0, 1, 2`. Each is printed on its own line. The output is:\n0\n1\n2"
+  },
+  {
+    "language": "python",
+    "code": "x = 7\nif x % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+    "options": ["Even", "Odd", "7", "Error"],
+    "correctIndex": 1,
+    "explanation": "`7 % 2` = `1` (not 0), so the condition `== 0` is False. The `else` branch runs, printing `\"Odd\"`."
+  },
+  {
+    "language": "python",
+    "code": "nums = [1, 2, 3, 4, 5]\nprint(nums[2])",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 2,
+    "explanation": "Lists are zero-indexed. Index 0 = 1, Index 1 = 2, Index 2 = 3. So `nums[2]` is `3`."
+  },
+  {
+    "language": "python",
+    "code": "print(type(True))",
+    "options": ["<class 'int'>", "<class 'string'>", "<class 'bool'>", "<class 'boolean'>"],
+    "correctIndex": 2,
+    "explanation": "In Python, `True` and `False` are of type `bool`. `type(True)` returns `<class 'bool'>`."
+  },
+  {
+    "language": "python",
+    "code": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+    "options": ["3", "4", "6", "10"],
+    "correctIndex": 2,
+    "explanation": "`range(1, 4)` gives `1, 2, 3`. Summing them: `0 + 1 + 2 + 3 = 6`. So `total` = `6`."
+  },
+  {
+    "language": "python",
+    "code": "s = \"python\"\nprint(s[0].upper())",
+    "options": ["python", "PYTHON", "P", "p"],
+    "correctIndex": 2,
+    "explanation": "`s[0]` gets the first character `'p'`. `.upper()` converts it to uppercase: `'P'`. Output: `P`."
+  },
+  {
+    "language": "python",
+    "code": "x = 10\ny = 3\nprint(x // y)",
+    "options": ["3.33", "3.0", "3", "4"],
+    "correctIndex": 2,
+    "explanation": "`//` is floor (integer) division. `10 // 3 = 3` (the fractional part is discarded). Output: `3`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 2 + 3 << endl;\n    return 0;\n}",
+    "options": ["2+3", "5", "23", "Error"],
+    "correctIndex": 1,
+    "explanation": "`2 + 3` adds two integers. The result `5` is sent to `cout` which prints it. `endl` flushes the buffer and adds a newline."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x = 10;\n    int y = 3;\n    cout << x / y << endl;\n    return 0;\n}",
+    "options": ["3.33", "3.0", "3", "4"],
+    "correctIndex": 2,
+    "explanation": "Integer division in C++ truncates towards zero. `10 / 3 = 3` (remainder 1 is discarded). For float result, cast: `(double)x / y`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    for (int i = 0; i < 3; i++) {\n        cout << i << \" \";\n    }\n    return 0;\n}",
+    "options": ["1 2 3", "0 1 2", "0 1 2 3", "0 1"],
+    "correctIndex": 1,
+    "explanation": "Loop starts at `i=0`, runs while `i<3`, increments by 1. Iterations: i=0, i=1, i=2. Output: `0 1 2 ` (with trailing space)."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int a = 5;\n    cout << ++a << endl;\n    return 0;\n}",
+    "options": ["5", "6", "4", "Error"],
+    "correctIndex": 1,
+    "explanation": "`++a` is pre-increment: it increments `a` first (from 5 to 6), then returns the new value. So `cout` prints `6`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int arr[3] = {10, 20, 30};\n    cout << arr[0] << endl;\n    return 0;\n}",
+    "options": ["10", "20", "30", "0"],
+    "correctIndex": 0,
+    "explanation": "Arrays in C++ are zero-indexed. `arr[0]` is the first element, which is `10`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        cout << \"Even\";\n    } else {\n        cout << \"Odd\";\n    }\n    return 0;\n}",
+    "options": ["Even", "Odd", "7", "Error"],
+    "correctIndex": 1,
+    "explanation": "`7 % 2 = 1`, which is not equal to `0`. So the `else` branch executes, printing `Odd`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 10 % 4 << endl;\n    return 0;\n}",
+    "options": ["2", "2.5", "0", "4"],
+    "correctIndex": 0,
+    "explanation": "`10 % 4` gives the remainder of `10 ÷ 4`. Since `4 × 2 = 8`, the remainder is `10 - 8 = 2`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x = 5;\n    x = x * 2;\n    cout << x << endl;\n    return 0;\n}",
+    "options": ["5", "10", "25", "52"],
+    "correctIndex": 1,
+    "explanation": "`x = x * 2` multiplies `x` (which is 5) by 2, giving 10. The result is stored back in `x`. Output: `10`."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    bool flag = (5 > 3);\n    cout << flag << endl;\n    return 0;\n}",
+    "options": ["true", "false", "1", "0"],
+    "correctIndex": 2,
+    "explanation": "`5 > 3` is `true`. In C++, `cout` prints `bool` as `1` (true) or `0` (false) by default."
+  },
+  {
+    "language": "cpp",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 4; i++) {\n        sum += i;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+    "options": ["4", "10", "8", "12"],
+    "correctIndex": 1,
+    "explanation": "Loop runs for i = 1, 2, 3, 4. Sum = 1+2+3+4 = 10."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(2 + 3);\n    }\n}",
+    "options": ["2+3", "5", "23", "Error"],
+    "correctIndex": 1,
+    "explanation": "`2 + 3` adds two `int` literals. Result is `5`. `System.out.println` prints it followed by a newline."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(10 / 3);\n    }\n}",
+    "options": ["3.33", "3", "4", "3.0"],
+    "correctIndex": 1,
+    "explanation": "Both operands are `int`, so Java performs integer division. `10 / 3 = 3` (remainder discarded). Use `10.0 / 3` for float division."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Hello\";\n        System.out.println(s.length());\n    }\n}",
+    "options": ["4", "5", "6", "Error"],
+    "correctIndex": 1,
+    "explanation": "`\"Hello\"` has 5 characters. `.length()` returns `5`. Note: in Java it's a method call `()`, unlike Python's `len()`."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.print(i + \" \");\n        }\n    }\n}",
+    "options": ["1 2 3", "0 1 2", "0 1 2 3", "0 1"],
+    "correctIndex": 1,
+    "explanation": "Loop starts at `i=0`, runs while `i<3`. Prints 0, 1, 2 each followed by a space. `print` (not `println`) keeps it on one line."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 4;\n        System.out.println(x * x);\n    }\n}",
+    "options": ["4", "8", "16", "44"],
+    "correctIndex": 2,
+    "explanation": "`x * x` = `4 * 4` = `16`. This computes the square of `x`."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = {5, 10, 15};\n        System.out.println(arr[2]);\n    }\n}",
+    "options": ["5", "10", "15", "Error"],
+    "correctIndex": 2,
+    "explanation": "Java arrays are zero-indexed. `arr[0]=5`, `arr[1]=10`, `arr[2]=15`. So `arr[2]` outputs `15`."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(5 + 3 + \"FunTech\");\n    }\n}",
+    "options": ["53FunTech", "8FunTech", "5+3FunTech", "Error"],
+    "correctIndex": 1,
+    "explanation": "Java evaluates left to right. `5 + 3 = 8` (int + int), then `8 + \"FunTech\"` = `\"8FunTech\"` (int + String → String)."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 10;\n        int y = 3;\n        System.out.println(x % y);\n    }\n}",
+    "options": ["3", "1", "0", "3.33"],
+    "correctIndex": 1,
+    "explanation": "`%` is the modulo (remainder) operator. `10 ÷ 3 = 3` with remainder `1`. So `10 % 3 = 1`."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        boolean result = (10 > 5);\n        System.out.println(result);\n    }\n}",
+    "options": ["1", "0", "true", "false"],
+    "correctIndex": 2,
+    "explanation": "`10 > 5` is `true`. In Java, `System.out.println(boolean)` prints `\"true\"` or `\"false\"` (unlike C++ which prints 1/0)."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
+    "options": ["10", "15", "5", "20"],
+    "correctIndex": 1,
+    "explanation": "Sum of 1+2+3+4+5 = 15. The loop accumulates each value of `i` into `sum`."
+  },
+  {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        System.out.println(i++);\n    }\n}",
+    "options": ["0", "1", "2", "Error"],
+    "correctIndex": 0,
+    "explanation": "Post-increment (`i++`) returns the **current** value (0) first, then increments `i` to 1. So `println` prints `0`."
+  }
+]
